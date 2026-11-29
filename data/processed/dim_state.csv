@@ -1,0 +1,52 @@
+state_code,state_name,regions
+CT,Connecticut,Northeast
+ME,Maine,Northeast
+MA,Massachusetts,Northeast
+NH,New Hampshire,Northeast
+RI,Rhode Island,Northeast
+VT,Vermont,Northeast
+NJ,New Jersey,Northeast
+NY,New York,Northeast
+PA,Pennsylvania,Northeast
+IL,Illinois,Midwest
+IN,Indiana,Midwest
+MI,Michigan,Midwest
+OH,Ohio,Midwest
+WI,Wisconsin,Midwest
+IA,Iowa,Midwest
+KS,Kansas,Midwest
+MN,Minnesota,Midwest
+MO,Missouri,Midwest
+NE,Nebraska,Midwest
+ND,North Dakota,Midwest
+SD,South Dakota,Midwest
+DE,Delaware,South
+DC,District of Columbia,South
+FL,Florida,South
+GA,Georgia,South
+MD,Maryland,South
+NC,North Carolina,South
+SC,South Carolina,South
+VA,Virginia,South
+WV,West Virginia,South
+AL,Alabama,South
+KY,Kentucky,South
+MS,Mississippi,South
+TN,Tennessee,South
+AR,Arkansas,South
+LA,Louisiana,South
+OK,Oklahoma,South
+TX,Texas,South
+AZ,Arizona,West
+CO,Colorado,West
+ID,Idaho,West
+MT,Montana,West
+NV,Nevada,West
+NM,New Mexico,West
+UT,Utah,West
+WY,Wyoming,West
+AK,Alaska,West
+CA,California,West
+HI,Hawaii,West
+OR,Oregon,West
+WA,Washington,West
