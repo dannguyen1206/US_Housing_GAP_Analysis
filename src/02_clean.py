@@ -33,7 +33,7 @@ NAMES = {
 #1. State dimensions table
 dim_state = pd.DataFrame(
     [(code, NAMES[code], region) for region, codes in REGIONS.items() for code in codes],
-    columns=["state_code", "state_name", "regions"],
+    columns=["state_code", "state_name", "region"],
 )
 
 #2. Permits: monthly -> annual
