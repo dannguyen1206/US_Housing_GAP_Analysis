@@ -72,8 +72,27 @@ mort_month = mort.set_index("date")["rate"].resample("MS").mean().rename("avg_30
 national = pd.read_csv(RAW / "national_permits_monthly.csv", parse_dates=["date"])
 national = national.set_index("date").join(mort_month, how="inner").dropna().reset_index()
 
-# 6. Validation checks before saving
-for name, df in {"annual": annual, "pop": pop}.items():
+# 6. Housing stock and households (Census ACS 1-year, from 01b_fetch_census.py)
+acs = pd.read_csv(RAW / "acs_housing_annual.csv")
+acs = acs[acs["year"] <= LAST_FULL_YEAR]
+count_cols = [c for c in acs.columns if c not in ("state_code", "year")]
+# ACS has no 2020 1-year release: fill missing years by linear interpolation within each state
+full_index = pd.MultiIndex.from_product(
+    [acs["state_code"].unique(), range(acs["year"].min(), acs["year"].max() + 1)],
+    names=["state_code", "year"],
+)
+stock = acs.set_index(["state_code", "year"]).reindex(full_index)
+stock["is_interpolated"] = stock["housing_units"].isna()
+stock[count_cols] = stock.groupby(level="state_code")[count_cols].transform(
+    lambda s: s.interpolate(limit_area="inside")
+)
+stock = stock.dropna(subset=count_cols).reset_index()
+stock[count_cols] = stock[count_cols].round().astype("int64")
+assert (stock["households"] <= stock["housing_units"]).all(), "More households than housing units"
+print("Interpolated years:", sorted(int(y) for y in stock.loc[stock["is_interpolated"], "year"].unique()))
+
+# 7. Validation checks before saving
+for name, df in {"annual": annual, "pop": pop, "stock": stock}.items():
     assert df.isna().sum().sum() == 0, f"{name} has missing values"
     assert not df.duplicated(["state_code", "year"]).any(), f"{name} has duplicate rows"
 
@@ -82,4 +101,5 @@ annual.to_csv(OUT / "permits_annual.csv", index=False)
 pop.to_csv(OUT / "population.csv", index=False)
 mort_year.to_csv(OUT / "mortgage_annual.csv", index=False)
 national.to_csv(OUT / "national_monthly.csv", index=False)
+stock.to_csv(OUT / "housing_stock.csv", index=False)
 print("Saved", len(annual), "annual permit rows for", dim_state.shape[0], "states")
